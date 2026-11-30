@@ -1,0 +1,120 @@
+Pacientes: 104 
+
+===== 1. Pacientes por combinacao de niveis =====
+              Faixa 6-14 >=15
+Grupo    Sexo                
+Controle F             8   15
+         M             9   16
+ND       F             8   15
+         M            11   22
+
+===== Bab (uV) por combinacao de niveis =====
+     Grupo Sexo Faixa Bab_uV.n Bab_uV.media Bab_uV.dp Bab_uV.mediana
+1 Controle    F  6-14        8        26.50     13.92          20.65
+2       ND    F  6-14        8        22.78      6.93          24.59
+3 Controle    M  6-14        9        22.27      7.23          20.79
+4       ND    M  6-14       11        27.05     12.21          23.42
+5 Controle    F  >=15       15        21.93      5.76          20.87
+6       ND    F  >=15       15        27.92      9.43          28.68
+7 Controle    M  >=15       16        19.25      5.74          19.22
+8       ND    M  >=15       22        20.12      7.16          18.44
+
+===== 2. Premissas (alpha = 0.05 ) =====
+
+-- Escala: Bab bruta --
+Shapiro-Wilk (residuos):          W = 0.9028 | p = 0.0000
+Fligner-Killeen (8 combinacoes):  X2 = 4.500 | p = 0.7208
+Durbin-Watson (ordem dos exames): D = 1.988 | p = 0.9300
+
+-- Escala: log10 Bab --
+Shapiro-Wilk (residuos):          W = 0.9910 | p = 0.7241
+Fligner-Killeen (8 combinacoes):  X2 = 3.922 | p = 0.7887
+Durbin-Watson (ordem dos exames): D = 2.020 | p = 0.8940
+
+=> Premissas falham na escala bruta e sao atendidas em log10: ANOVA em log10(Bab).
+   (diferencas em log10 = razoes de amplitude: 10^diferenca)
+
+===== 3. ANOVA fatorial (log10(Bab_uV)) =====
+
+Ordem de referencia (Grupo * Sexo * Faixa):
+                 Df Sum Sq Mean Sq F value Pr(>F)  
+Grupo             1 0.0274 0.02743   1.301 0.2568  
+Sexo              1 0.1036 0.10364   4.918 0.0289 *
+Faixa             1 0.0549 0.05490   2.605 0.1098  
+Grupo:Sexo        1 0.0006 0.00058   0.027 0.8689  
+Grupo:Faixa       1 0.0029 0.00286   0.136 0.7134  
+Sexo:Faixa        1 0.0750 0.07504   3.560 0.0622 .
+Grupo:Sexo:Faixa  1 0.0574 0.05736   2.722 0.1023  
+Residuals        96 2.0233 0.02108                 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+R2 = 0.137
+
+Valores-p por ordem de entrada dos fatores (SS sequencial):
+                      Grupo   Sexo  Faixa Grupo:Sexo Grupo:Faixa Sexo:Faixa Grupo:Sexo:Faixa
+Grupo > Sexo > Faixa 0.2568 0.0289 0.1098     0.8689      0.7134     0.0622           0.1023
+Grupo > Faixa > Sexo 0.2568 0.0292 0.1088     0.8688      0.7135     0.0622           0.1023
+Sexo > Grupo > Faixa 0.2000 0.0354 0.1098     0.8689      0.6319     0.0657           0.1023
+Sexo > Faixa > Grupo 0.1916 0.0354 0.1143     0.8870      0.6319     0.0655           0.1023
+Faixa > Grupo > Sexo 0.2466 0.0292 0.1128     0.8871      0.7135     0.0619           0.1023
+Faixa > Sexo > Grupo 0.1916 0.0358 0.1128     0.8871      0.6319     0.0655           0.1023
+
+Decisao por efeito:
+           Efeito  p_min  p_max                          Decisao
+            Grupo 0.1916 0.2568                nao significativo
+             Sexo 0.0289 0.0358 significativo em todas as ordens
+            Faixa 0.1088 0.1143                nao significativo
+       Grupo:Sexo 0.8688 0.8871                nao significativo
+      Grupo:Faixa 0.6319 0.7135                nao significativo
+       Sexo:Faixa 0.0619 0.0657                nao significativo
+ Grupo:Sexo:Faixa 0.1023 0.1023                nao significativo
+
+===== 4. Comparacoes multiplas (Tukey, IC 95% simultaneos) =====
+Sem interacao significativa: efeitos principais no modelo aditivo.
+
+-- Sexo --
+
+	 Simultaneous Tests for General Linear Hypotheses
+
+Multiple Comparisons of Means: Tukey Contrasts
+
+
+Fit: aov(formula = as.formula(paste(resp, "~ Grupo + Sexo + Faixa")), 
+    data = d)
+
+Linear Hypotheses:
+           Estimate Std. Error t value Pr(>|t|)  
+M - F == 0 -0.06362    0.02908  -2.188    0.031 *
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+(Adjusted p values reported -- single-step method)
+
+
+	 Simultaneous Confidence Intervals
+
+Multiple Comparisons of Means: Tukey Contrasts
+
+
+Fit: aov(formula = as.formula(paste(resp, "~ Grupo + Sexo + Faixa")), 
+    data = d)
+
+Quantile = 1.984
+95% family-wise confidence level
+ 
+
+Linear Hypotheses:
+           Estimate  lwr       upr      
+M - F == 0 -0.063616 -0.121309 -0.005923
+
+
+===== 5. Equivalencia Controle x ND (TOST) =====
+Escala: log10(Bab_uV) | sigma (raiz do MSE) = 0.1452 | margem delta* = 0,5 sigma = 0.0726
+H01 (dif = -delta): p = 0.0901 | H02 (dif = +delta): p = 0.0003
+IC 90% da diferenca (Controle - ND): [-0.0818; 0.0166] | margem: [-0.0726; 0.0726]
+=> Equivalencia NAO demonstrada (resultado inconclusivo).
+Complemento - diferenca ND - Controle ajustada por sexo e faixa, IC 90%: [-0.0105; 0.0858]
+
+===== 6. Plano B / sensibilidade =====
+Kruskal-Wallis entre as 8 combinacoes de niveis: X2 = 14.747 | gl = 7 | p = 0.0394
+(so indica se alguma combinacao difere; nao separa efeitos principais e interacoes)
+Permutacao (media ND - Controle, bilateral, R = 9999): dif = 2.091 uV | p = 0.2246
