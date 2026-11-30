@@ -67,7 +67,8 @@ d$CelulaPlot <- factor(as.character(d$Celula), levels = ordem_cel)
 png("Resultados_R/boxplot_combinacoes.png", width = 1600, height = 900, res = 150)
 par(mar = c(7, 4.5, 2, 1))
 boxplot(Bab_uV ~ CelulaPlot, data = d, las = 2, xlab = "", ylab = "Bab (µV)",
-        col = rep(c("grey95", "grey80"), 4), outline = FALSE, names = rot_cel)
+        col = rep(c("grey95", "grey80"), 4), outline = FALSE, names = rot_cel,
+        ylim = range(d$Bab_uV))   # eixo cobre todos os pontos (outline = FALSE cortava os maiores)
 stripchart(Bab_uV ~ CelulaPlot, data = d, vertical = TRUE, method = "jitter",
            pch = 16, col = rgb(0, 0, 0, 0.45), add = TRUE)
 abline(v = 4.5, lty = 3)
