@@ -1,0 +1,16 @@
+Sensibilidade aos registros de Bab extrema (ANOVA Tipo III em log10 Bab)
+
+p-valores (Shapiro-Wilk dos residuos e efeitos):
+                  Todos Sem 84 Sem 49 e 84
+SW               0.7241 0.9940      0.9785
+Grupo            0.2805 0.1198      0.2015
+Sexo             0.1284 0.2682      0.1394
+Faixa            0.1878 0.3698      0.5536
+Grupo:Sexo       0.7153 0.9342      0.6727
+Grupo:Faixa      0.5157 0.8335      0.5794
+Sexo:Faixa       0.0757 0.0238      0.0442
+Grupo:Sexo:Faixa 0.1023 0.2208      0.3510
+
+Equivalencia demonstrada (1 = sim, 0 = nao):
+      Todos      Sem 84 Sem 49 e 84 
+          0           0           0 
